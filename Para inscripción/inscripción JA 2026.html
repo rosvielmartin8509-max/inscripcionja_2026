@@ -1,0 +1,1518 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscripción - Convención JA Misión Pinareña 2026</title>
+    <script src="https://unpkg.com/xlsx/dist/xlsx.full.min.js"></script>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --success: #27ae60;
+            --warning: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a3a 0%, #2c3e50 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: var(--secondary);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .admin-panel {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .admin-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+        
+        .admin-btn:hover {
+            background: #c0392b;
+        }
+        
+        .export-btn {
+            background: var(--success);
+        }
+        
+        .export-btn:hover {
+            background: #219652;
+        }
+        
+        .form-container {
+            padding: 30px;
+        }
+        
+        .form-section {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus {
+            border-color: var(--secondary);
+            outline: none;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .radio-option input {
+            width: auto;
+        }
+        
+        .payment-section {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .payment-options {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .payment-option {
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-option:hover {
+            border-color: var(--secondary);
+        }
+        
+        .payment-option.selected {
+            border-color: var(--secondary);
+            background: rgba(52, 152, 219, 0.1);
+        }
+        
+        .payment-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn.secondary {
+            background: #95a5a6;
+            margin-top: 10px;
+        }
+        
+        .btn.secondary:hover {
+            background: #7f8c8d;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .form-actions .btn {
+            margin-top: 0;
+            flex: 1;
+        }
+        
+        .contact-section {
+            background: var(--primary);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            margin-top: 30px;
+            border-radius: 10px;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .contact-link {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
+        }
+        
+        .contact-link:hover {
+            color: var(--secondary);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal h3 {
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: flex-end;
+        }
+        
+        .modal-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .modal-btn.primary {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .modal-btn.secondary {
+            background: #ddd;
+            color: #333;
+        }
+        
+        .success-message {
+            background: var(--success);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: #eee;
+            border-radius: 3px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: var(--secondary);
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        .form-step {
+            display: none;
+        }
+        
+        .form-step.active {
+            display: block;
+        }
+        
+        .step-indicators {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .step {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 10px;
+            font-weight: bold;
+            color: #777;
+        }
+        
+        .step.active {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .step.completed {
+            background: var(--success);
+            color: white;
+        }
+        
+        .step-line {
+            flex: 1;
+            height: 3px;
+            background: #ddd;
+            margin: 0 5px;
+            align-self: center;
+        }
+        
+        .step-line.completed {
+            background: var(--success);
+        }
+        
+        .search-box {
+            margin-bottom: 15px;
+        }
+        
+        .churches-container {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+        }
+        
+        .church-item {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+        
+        .church-item:hover {
+            background: #f5f5f5;
+        }
+        
+        .church-item:last-child {
+            border-bottom: none;
+        }
+        
+        .qr-code {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .qr-image {
+            max-width: 280px;
+            border: 3px solid #3498db;
+            border-radius: 12px;
+            padding: 15px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .payment-instructions {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+            margin: 15px 0;
+        }
+        
+        .account-details {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border: 1px solid #e9ecef;
+        }
+        
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .whatsapp-btn:hover {
+            background: #128C7E;
+        }
+        
+        .stats-preview {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border: 1px solid #e9ecef;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .qr-container {
+            display: flex;
+            gap: 30px;
+            margin: 25px 0;
+            align-items: flex-start;
+        }
+        
+        .qr-section {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .qr-image-container {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .qr-overlay {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(52, 152, 219, 0.9);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .payment-details-section {
+            flex: 1;
+        }
+        
+        .details-grid {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .detail-value {
+            color: #34495e;
+            font-weight: 500;
+        }
+        
+        .payment-amount {
+            text-align: center;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .amount-label {
+            font-size: 1.1rem;
+        }
+        
+        .amount-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: block;
+            margin-top: 5px;
+        }
+        
+        .whatsapp-reminder {
+            text-align: center;
+            background: #f1f8e9;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #25D366;
+            margin: 20px 0;
+        }
+        
+        .whatsapp-btn-large {
+            background: #25D366;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        
+        .whatsapp-btn-large:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 10px;
+            }
+            
+            header {
+                padding: 20px;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+            
+            .payment-options {
+                flex-direction: column;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+            }
+            
+            .admin-panel {
+                position: static;
+                justify-content: center;
+                margin-top: 15px;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .qr-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .qr-image {
+                max-width: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">JA</div>
+            <h1>Convención JA Misión Pinareña 2026</h1>
+            <p class="subtitle">Inscripción al evento - Completa todos los datos para finalizar tu registro</p>
+            
+            <div class="admin-panel">
+                <button class="admin-btn" id="adminBtn">Modo Admin</button>
+                <button class="admin-btn export-btn" id="exportBtn">Exportar a Excel</button>
+            </div>
+        </header>
+        
+        <div class="form-container">
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+            
+            <div class="step-indicators">
+                <div class="step completed" id="step1">1</div>
+                <div class="step-line completed" id="line1"></div>
+                <div class="step active" id="step2">2</div>
+                <div class="step-line" id="line2"></div>
+                <div class="step" id="step3">3</div>
+            </div>
+            
+            <form id="registrationForm">
+                <!-- Paso 1: Información Personal -->
+                <div class="form-step active" id="step1-form">
+                    <div class="form-section">
+                        <h2>Información Personal</h2>
+                        
+                        <div class="form-group">
+                            <label for="fullName">Nombre y Apellidos *</label>
+                            <input type="text" id="fullName" name="fullName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="idNumber">Número de Carnet de Identidad *</label>
+                            <input type="text" id="idNumber" name="idNumber" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="age">Edad *</label>
+                            <input type="number" id="age" name="age" min="1" max="120" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Sexo *</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="male" name="gender" value="Masculino" required>
+                                    <label for="male">Masculino</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="female" name="gender" value="Femenino">
+                                    <label for="female">Femenino</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="btn" id="nextStep1">Siguiente</button>
+                </div>
+                
+                <!-- Paso 2: Información Eclesiástica -->
+                <div class="form-step" id="step2-form">
+                    <div class="form-section">
+                        <h2>Información Eclesiástica</h2>
+                        
+                        <div class="form-group">
+                            <label for="church">Iglesia a la que pertenece *</label>
+                            <input type="text" id="church" name="church" list="churchList" required 
+                                   placeholder="Escriba para buscar o seleccione de la lista">
+                            <datalist id="churchList">
+                                <!-- Las opciones se cargarán dinámicamente -->
+                            </datalist>
+                            <small style="color: #666; font-size: 0.8rem;">
+                                Escriba el nombre de su iglesia o seleccione de la lista desplegable
+                            </small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="churchRole">Rol en la iglesia (opcional)</label>
+                            <input type="text" id="churchRole" name="churchRole" placeholder="Ej: Diácono, Líder de jóvenes, etc.">
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h2>Información de Contacto</h2>
+                        
+                        <div class="form-group">
+                            <label for="email">Correo Electrónico *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Teléfono *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn secondary" id="prevStep2">Anterior</button>
+                        <button type="button" class="btn" id="nextStep2">Siguiente</button>
+                    </div>
+                </div>
+                
+                <!-- Paso 3: Pago -->
+                <div class="form-step" id="step3-form">
+                    <div class="form-section">
+                        <h2>Pago de Cuota de Inscripción</h2>
+                        <p>Para completar tu registro, debes realizar el pago de la cuota de inscripción.</p>
+                        
+                        <div class="payment-section">
+                            <h3>Selecciona un método de pago</h3>
+                            
+                            <div class="payment-options">
+                                <div class="payment-option" data-method="transfermovil">
+                                    <div class="payment-icon">📱</div>
+                                    <div>Transfermóvil</div>
+                                </div>
+                                <div class="payment-option" data-method="card">
+                                    <div class="payment-icon">💳</div>
+                                    <div>Tarjeta/Transferencia</div>
+                                </div>
+                            </div>
+                            
+                            <div id="paymentDetails" style="display: none; margin-top: 20px;">
+                                <!-- Los detalles de pago se mostrarán aquí dinámicamente -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn secondary" id="prevStep3">Anterior</button>
+                        <button type="button" class="btn" id="completePayment" disabled>Completar Pago</button>
+                    </div>
+                </div>
+            </form>
+            
+            <div class="success-message" id="successMessage">
+                <h3>¡Inscripción Completada!</h3>
+                <p>Tu registro para la Convención JA Misión Pinareña 2026 ha sido exitoso. Hemos enviado un correo de confirmación.</p>
+            </div>
+            
+            <div class="contact-section">
+                <h3>¿Necesitas ayuda?</h3>
+                <p>Contacta al organizador del evento:</p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <a href="mailto:rosviel.martin8509@gmail.com" class="contact-link">
+                            <span>📧</span> rosviel.martin8509@gmail.com
+                        </a>
+                    </div>
+                    <div class="contact-item">
+                        <a href="tel:+5355231736" class="contact-link">
+                            <span>📞</span> +53 5523 1736
+                        </a>
+                    </div>
+                    <div class="contact-item">
+                        <a href="https://wa.me/5355231736" class="contact-link" target="_blank">
+                            <span>💬</span> WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de Administración -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content">
+            <h3>Panel de Administración</h3>
+            
+            <div class="stats-preview">
+                <h4>Resumen de Inscripciones</h4>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalInscritos">0</div>
+                        <div class="stat-label">Total Inscritos</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="promedioEdad">0</div>
+                        <div class="stat-label">Edad Promedio</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalHombres">0</div>
+                        <div class="stat-label">Hombres</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalMujeres">0</div>
+                        <div class="stat-label">Mujeres</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalRecaudado">$0</div>
+                        <div class="stat-label">Total Recaudado</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h4>Gestión de Iglesias</h4>
+                <div class="form-group">
+                    <label for="newChurch">Agregar Nueva Iglesia</label>
+                    <input type="text" id="newChurch" placeholder="Nombre de la iglesia">
+                </div>
+                <button class="btn" id="addChurchBtn">Agregar Iglesia</button>
+                
+                <div style="margin-top: 20px;">
+                    <h5>Buscar Iglesia</h5>
+                    <div class="search-box">
+                        <input type="text" id="searchChurch" placeholder="Escriba para buscar...">
+                    </div>
+                    
+                    <h5>Iglesias Actuales (<span id="churchCount">0</span>)</h5>
+                    <div class="churches-container" id="churchesContainer">
+                        <!-- Lista de iglesias se cargará aquí -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h4>Configuración de Pagos</h4>
+                <div class="form-group">
+                    <label for="registrationFee">Monto de la Cuota (CUP)</label>
+                    <input type="number" id="registrationFee" step="0.01" min="0">
+                </div>
+                
+                <div class="form-group">
+                    <label for="additionalAccount">Agregar Cuenta Adicional</label>
+                    <input type="text" id="additionalAccount" placeholder="Número de cuenta adicional">
+                </div>
+                <button class="btn" id="addAccountBtn">Agregar Cuenta</button>
+                
+                <div id="additionalAccounts" style="margin-top: 15px;">
+                    <!-- Cuentas adicionales se mostrarán aquí -->
+                </div>
+            </div>
+            
+            <div class="modal-actions">
+                <button class="modal-btn secondary" id="closeAdminModal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos iniciales
+        let churches = [
+            "Iglesia Central de Pinar del Río",
+            "Iglesia Adventista de Viñales",
+            "Iglesia Adventista de Consolación del Sur",
+            "Iglesia Adventista de San Juan y Martínez",
+            "Iglesia Adventista de Los Palacios",
+            "Iglesia Adventista de San Luis"
+        ];
+        
+        // Configuración de pagos
+        let paymentConfig = {
+            registrationFee: 1500.00,
+            cardNumber: "9224-0699-9267-8256",
+            additionalAccounts: [],
+            whatsappNumber: "5355231736"
+        };
+        
+        // Base de datos de inscripciones
+        let registrations = JSON.parse(localStorage.getItem('convencionRegistrations')) || [];
+        
+        let currentStep = 1;
+        let selectedPaymentMethod = null;
+        
+        // Elementos del DOM
+        const step1Form = document.getElementById('step1-form');
+        const step2Form = document.getElementById('step2-form');
+        const step3Form = document.getElementById('step3-form');
+        const progressBar = document.getElementById('progressBar');
+        const churchInput = document.getElementById('church');
+        const churchList = document.getElementById('churchList');
+        const paymentOptions = document.querySelectorAll('.payment-option');
+        const paymentDetails = document.getElementById('paymentDetails');
+        const completePaymentBtn = document.getElementById('completePayment');
+        const successMessage = document.getElementById('successMessage');
+        const adminModal = document.getElementById('adminModal');
+        const adminBtn = document.getElementById('adminBtn');
+        const exportBtn = document.getElementById('exportBtn');
+        const closeAdminModal = document.getElementById('closeAdminModal');
+        const addChurchBtn = document.getElementById('addChurchBtn');
+        const newChurchInput = document.getElementById('newChurch');
+        const churchesContainer = document.getElementById('churchesContainer');
+        const searchChurchInput = document.getElementById('searchChurch');
+        const churchCount = document.getElementById('churchCount');
+        const registrationFeeInput = document.getElementById('registrationFee');
+        const additionalAccountInput = document.getElementById('additionalAccount');
+        const addAccountBtn = document.getElementById('addAccountBtn');
+        const additionalAccountsDiv = document.getElementById('additionalAccounts');
+        
+        // Elementos de estadísticas
+        const totalInscritosElem = document.getElementById('totalInscritos');
+        const promedioEdadElem = document.getElementById('promedioEdad');
+        const totalHombresElem = document.getElementById('totalHombres');
+        const totalMujeresElem = document.getElementById('totalMujeres');
+        const totalRecaudadoElem = document.getElementById('totalRecaudado');
+        
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            loadChurches();
+            setupEventListeners();
+            updateProgressBar();
+            loadPaymentConfig();
+            updateStats();
+        });
+        
+        // Cargar lista de iglesias
+        function loadChurches() {
+            // Limpiar datalist
+            churchList.innerHTML = '';
+            
+            // Agregar iglesias al datalist
+            churches.forEach(church => {
+                const option = document.createElement('option');
+                option.value = church;
+                churchList.appendChild(option);
+            });
+            
+            // Actualizar lista en modal de admin
+            updateChurchList();
+        }
+        
+        // Cargar configuración de pagos
+        function loadPaymentConfig() {
+            registrationFeeInput.value = paymentConfig.registrationFee;
+            updateAdditionalAccounts();
+        }
+        
+        // Configurar event listeners
+        function setupEventListeners() {
+            // Navegación entre pasos
+            document.getElementById('nextStep1').addEventListener('click', goToStep2);
+            document.getElementById('prevStep2').addEventListener('click', goToStep1);
+            document.getElementById('nextStep2').addEventListener('click', goToStep3);
+            document.getElementById('prevStep3').addEventListener('click', goToStep2);
+            
+            // Selección de método de pago
+            paymentOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    selectPaymentMethod(this.dataset.method);
+                });
+            });
+            
+            // Completar pago
+            completePaymentBtn.addEventListener('click', completeRegistration);
+            
+            // Administración
+            adminBtn.addEventListener('click', openAdminModal);
+            exportBtn.addEventListener('click', exportToExcel);
+            closeAdminModal.addEventListener('click', closeAdminModalFunc);
+            addChurchBtn.addEventListener('click', addNewChurch);
+            searchChurchInput.addEventListener('input', filterChurches);
+            addAccountBtn.addEventListener('click', addAdditionalAccount);
+            registrationFeeInput.addEventListener('change', updateRegistrationFee);
+        }
+        
+        // Navegación entre pasos
+        function goToStep1() {
+            setActiveStep(1);
+        }
+        
+        function goToStep2() {
+            if (validateStep1()) {
+                setActiveStep(2);
+            }
+        }
+        
+        function goToStep3() {
+            if (validateStep2()) {
+                setActiveStep(3);
+            }
+        }
+        
+        // Establecer paso activo
+        function setActiveStep(step) {
+            currentStep = step;
+            
+            // Ocultar todos los pasos
+            step1Form.classList.remove('active');
+            step2Form.classList.remove('active');
+            step3Form.classList.remove('active');
+            
+            // Mostrar paso activo
+            document.getElementById(`step${step}-form`).classList.add('active');
+            
+            // Actualizar indicadores de pasos
+            updateStepIndicators();
+            updateProgressBar();
+        }
+        
+        // Actualizar indicadores de pasos
+        function updateStepIndicators() {
+            const steps = document.querySelectorAll('.step');
+            const lines = document.querySelectorAll('.step-line');
+            
+            steps.forEach((step, index) => {
+                const stepNum = index + 1;
+                
+                if (stepNum < currentStep) {
+                    step.classList.add('completed');
+                    step.classList.remove('active');
+                } else if (stepNum === currentStep) {
+                    step.classList.add('active');
+                    step.classList.remove('completed');
+                } else {
+                    step.classList.remove('active', 'completed');
+                }
+            });
+            
+            lines.forEach((line, index) => {
+                const lineNum = index + 1;
+                
+                if (lineNum < currentStep) {
+                    line.classList.add('completed');
+                } else {
+                    line.classList.remove('completed');
+                }
+            });
+        }
+        
+        // Actualizar barra de progreso
+        function updateProgressBar() {
+            const progress = (currentStep / 3) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+        
+        // Validar paso 1
+        function validateStep1() {
+            const fullName = document.getElementById('fullName').value;
+            const idNumber = document.getElementById('idNumber').value;
+            const age = document.getElementById('age').value;
+            const gender = document.querySelector('input[name="gender"]:checked');
+            
+            if (!fullName || !idNumber || !age || !gender) {
+                alert('Por favor, complete todos los campos obligatorios del primer paso.');
+                return false;
+            }
+            
+            return true;
+        }
+        
+        // Validar paso 2
+        function validateStep2() {
+            const church = document.getElementById('church').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            
+            if (!church || !email || !phone) {
+                alert('Por favor, complete todos los campos obligatorios del segundo paso.');
+                return false;
+            }
+            
+            // Validación básica de email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Por favor, ingrese un correo electrónico válido.');
+                return false;
+            }
+            
+            return true;
+        }
+        
+        // Seleccionar método de pago
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+            
+            // Remover selección anterior
+            paymentOptions.forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Agregar selección actual
+            document.querySelector(`.payment-option[data-method="${method}"]`).classList.add('selected');
+            
+            // Mostrar detalles de pago
+            showPaymentDetails(method);
+            
+            // Habilitar botón de completar pago
+            completePaymentBtn.disabled = false;
+        }
+        
+        // Mostrar detalles de pago según el método seleccionado
+        function showPaymentDetails(method) {
+            let detailsHTML = '';
+            
+            switch(method) {
+                case 'transfermovil':
+                    detailsHTML = `
+                        <div class="payment-instructions">
+                            <h4>📱 Pago por Transfermóvil</h4>
+                            <div class="payment-amount">
+                                <span class="amount-label">Monto a pagar:</span>
+                                <span class="amount-value">$${paymentConfig.registrationFee} CUP</span>
+                            </div>
+                            
+                            <div class="qr-container">
+                                <div class="qr-section">
+                                    <h5>📱 Escanee para Transfermóvil</h5>
+                                    <div class="qr-image-container">
+                                        <"qr_transfermovil.jpg">
+                                        <img src="qr_transfermovil.jpg" alt="Código QR para Transfermóvil" class="qr-image">
+                                        <div class="qr-overlay">Transfermóvil</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="payment-details-section">
+                                    <h5>📋 Datos Manuales</h5>
+                                    <div class="details-grid">
+                                        <div class="detail-item">
+                                            <span class="detail-label">Teléfono:</span>
+                                            <span class="detail-value">+53 5523 1736</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span class="detail-label">Nombre:</span>
+                                            <span class="detail-value">Rosviel Martín Carmona</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span class="detail-label">Monto:</span>
+                                            <span class="detail-value">$${paymentConfig.registrationFee} CUP</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span class="detail-label">Concepto:</span>
+                                            <span class="detail-value">Inscripción JA 2026</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="whatsapp-reminder">
+                                <p>💡 <strong>No olvide:</strong> Después de pagar, enviar el comprobante por WhatsApp</p>
+                                <a href="https://wa.me/${paymentConfig.whatsappNumber}" class="whatsapp-btn-large" target="_blank">
+                                    💬 Enviar Comprobante por WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'card':
+                    detailsHTML = `
+                        <div class="payment-instructions">
+                            <h4>💳 Pago con Tarjeta/Transferencia</h4>
+                            <div class="payment-amount">
+                                <span class="amount-label">Monto a pagar:</span>
+                                <span class="amount-value">$${paymentConfig.registrationFee} CUP</span>
+                            </div>
+                            
+                            <div class="qr-container">
+                                <div class="qr-section">
+                                    <h5>📱 Escanee el Código QR</h5>
+                                    <div class="qr-image-container">
+                                        <!-- REEMPLAZA "qr_pago.jpg" con tu archivo QR real -->
+                                        <img src="qr_pago.jpg" alt="Código QR para pago" class="qr-image">
+                                        <div class="qr-overlay">Código QR Activo</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="payment-details-section">
+                                    <h5>📋 Datos para Transferencia</h5>
+                                    <div class="details-grid">
+                                        <div class="detail-item">
+                                            <span class="detail-label">Nombre:</span>
+                                            <span class="detail-value">Rosviel Martín Carmona</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span class="detail-label">Tarjeta:</span>
+                                            <span class="detail-value">${paymentConfig.cardNumber}</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span class="detail-label">Banco:</span>
+                                            <span class="detail-value">[Tu banco aquí]</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span class="detail-label">Monto:</span>
+                                            <span class="detail-value">$${paymentConfig.registrationFee} CUP</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span class="detail-label">Concepto:</span>
+                                            <span class="detail-value">Inscripción JA 2026</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="whatsapp-reminder">
+                                <p>💡 <strong>No olvide:</strong> Después de pagar, enviar el comprobante por WhatsApp</p>
+                                <a href="https://wa.me/${paymentConfig.whatsappNumber}" class="whatsapp-btn-large" target="_blank">
+                                    💬 Enviar Comprobante por WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                    break;
+            }
+            
+            paymentDetails.innerHTML = detailsHTML;
+            paymentDetails.style.display = 'block';
+        }
+        
+        // Completar registro
+        function completeRegistration() {
+            // Recopilar datos del formulario
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                idNumber: document.getElementById('idNumber').value,
+                age: document.getElementById('age').value,
+                gender: document.querySelector('input[name="gender"]:checked').value,
+                church: document.getElementById('church').value,
+                churchRole: document.getElementById('churchRole').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                paymentMethod: selectedPaymentMethod,
+                registrationDate: new Date().toISOString(),
+                paidAmount: paymentConfig.registrationFee
+            };
+            
+            // Agregar a registros
+            registrations.push(formData);
+            
+            // Guardar en localStorage
+            localStorage.setItem('convencionRegistrations', JSON.stringify(registrations));
+            
+            // Simular procesamiento de pago
+            completePaymentBtn.disabled = true;
+            completePaymentBtn.textContent = 'Procesando...';
+            
+            // Simular delay de procesamiento
+            setTimeout(function() {
+                // Mostrar mensaje de éxito
+                successMessage.style.display = 'block';
+                
+                // Ocultar formulario
+                document.getElementById('registrationForm').style.display = 'none';
+                
+                // Actualizar estadísticas
+                updateStats();
+                
+                // Mostrar recordatorio
+                alert('✅ Inscripción completada! Recuerde enviar el comprobante de pago (captura de pantalla) por WhatsApp al +53 5523 1736.');
+            }, 2000);
+        }
+        
+        // Funciones de administración
+        function openAdminModal() {
+            adminModal.style.display = 'flex';
+            updateChurchList();
+            updateStats();
+        }
+        
+        function closeAdminModalFunc() {
+            adminModal.style.display = 'none';
+        }
+        
+        function addNewChurch() {
+            const newChurch = newChurchInput.value.trim();
+            
+            if (newChurch) {
+                churches.push(newChurch);
+                loadChurches();
+                newChurchInput.value = '';
+                updateChurchList();
+            } else {
+                alert('Por favor, ingrese el nombre de una iglesia.');
+            }
+        }
+        
+        function updateChurchList() {
+            churchesContainer.innerHTML = '';
+            churchCount.textContent = churches.length;
+            
+            churches.forEach((church, index) => {
+                const div = document.createElement('div');
+                div.className = 'church-item';
+                div.innerHTML = `
+                    <span>${church}</span>
+                    <button class="admin-btn" style="padding: 5px 10px; font-size: 0.7rem; float: right;" data-index="${index}">Eliminar</button>
+                `;
+                
+                churchesContainer.appendChild(div);
+            });
+            
+            // Agregar event listeners a los botones de eliminar
+            document.querySelectorAll('#churchesContainer button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.dataset.index);
+                    removeChurch(index);
+                });
+            });
+        }
+        
+        function filterChurches() {
+            const searchTerm = searchChurchInput.value.toLowerCase();
+            const churchItems = document.querySelectorAll('.church-item');
+            
+            churchItems.forEach(item => {
+                const churchName = item.querySelector('span').textContent.toLowerCase();
+                if (churchName.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+        
+        function removeChurch(index) {
+            if (confirm('¿Está seguro de que desea eliminar esta iglesia?')) {
+                churches.splice(index, 1);
+                loadChurches();
+                updateChurchList();
+            }
+        }
+        
+        function addAdditionalAccount() {
+            const account = additionalAccountInput.value.trim();
+            if (account) {
+                paymentConfig.additionalAccounts.push(account);
+                additionalAccountInput.value = '';
+                updateAdditionalAccounts();
+            }
+        }
+        
+        function updateAdditionalAccounts() {
+            additionalAccountsDiv.innerHTML = '';
+            paymentConfig.additionalAccounts.forEach((account, index) => {
+                const div = document.createElement('div');
+                div.className = 'account-details';
+                div.innerHTML = `
+                    <p><strong>Cuenta ${index + 1}:</strong> ${account}</p>
+                    <button class="admin-btn" style="padding: 5px 10px; font-size: 0.7rem;" data-index="${index}">Eliminar</button>
+                `;
+                additionalAccountsDiv.appendChild(div);
+            });
+            
+            // Agregar event listeners a los botones de eliminar
+            document.querySelectorAll('#additionalAccounts button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.dataset.index);
+                    paymentConfig.additionalAccounts.splice(index, 1);
+                    updateAdditionalAccounts();
+                });
+            });
+        }
+        
+        function updateRegistrationFee() {
+            paymentConfig.registrationFee = parseFloat(registrationFeeInput.value) || 1500.00;
+        }
+        
+        // Actualizar estadísticas
+        function updateStats() {
+            const total = registrations.length;
+            const hombres = registrations.filter(r => r.gender === 'Masculino').length;
+            const mujeres = registrations.filter(r => r.gender === 'Femenino').length;
+            const totalEdad = registrations.reduce((sum, r) => sum + parseInt(r.age), 0);
+            const promedioEdad = total > 0 ? (totalEdad / total).toFixed(1) : 0;
+            const totalRecaudado = total * paymentConfig.registrationFee;
+            
+            totalInscritosElem.textContent = total;
+            promedioEdadElem.textContent = promedioEdad;
+            totalHombresElem.textContent = hombres;
+            totalMujeresElem.textContent = mujeres;
+            totalRecaudadoElem.textContent = `$${totalRecaudado}`;
+        }
+        
+        // Exportar a Excel
+        function exportToExcel() {
+            if (registrations.length === 0) {
+                alert('No hay inscripciones para exportar.');
+                return;
+            }
+            
+            // Preparar datos para Excel
+            const excelData = [];
+            
+            // Encabezados
+            excelData.push([
+                'No.', 'Iglesia', 'Nombre y Apellidos', 'Carnet de Identidad', 
+                'Edad', 'Sexo', 'Cuota Pagada (CUP)'
+            ]);
+            
+            // Datos de inscripciones
+            registrations.forEach((reg, index) => {
+                excelData.push([
+                    index + 1,
+                    reg.church,
+                    reg.fullName,
+                    reg.idNumber,
+                    reg.age,
+                    reg.gender,
+                    paymentConfig.registrationFee
+                ]);
+            });
+            
+            // Fila de totales
+            const hombres = registrations.filter(r => r.gender === 'Masculino').length;
+            const mujeres = registrations.filter(r => r.gender === 'Femenino').length;
+            const totalEdad = registrations.reduce((sum, r) => sum + parseInt(r.age), 0);
+            const promedioEdad = registrations.length > 0 ? (totalEdad / registrations.length).toFixed(1) : 0;
+            const totalRecaudado = registrations.length * paymentConfig.registrationFee;
+            
+            excelData.push([]); // Línea en blanco
+            excelData.push(['RESUMEN FINAL', '', '', '', '', '', '']);
+            excelData.push(['Total de Inscritos:', registrations.length, '', '', '', '', '']);
+            excelData.push(['Promedio de Edad:', promedioEdad, '', '', '', '', '']);
+            excelData.push(['Hombres:', hombres, '', '', '', '', '']);
+            excelData.push(['Mujeres:', mujeres, '', '', '', '', '']);
+            excelData.push(['Total Recaudado:', `$${totalRecaudado}`, '', '', '', '', '']);
+            
+            // Crear libro de trabajo
+            const wb = XLSX.utils.book_new();
+            const ws = XLSX.utils.aoa_to_sheet(excelData);
+            
+            // Ajustar anchos de columnas
+            const colWidths = [
+                { wch: 5 },  // No.
+                { wch: 25 }, // Iglesia
+                { wch: 30 }, // Nombre
+                { wch: 20 }, // Carnet
+                { wch: 8 },  // Edad
+                { wch: 10 }, // Sexo
+                { wch: 15 }  // Cuota
+            ];
+            ws['!cols'] = colWidths;
+            
+            // Agregar hoja al libro
+            XLSX.utils.book_append_sheet(wb, ws, 'Inscripciones Convención');
+            
+            // Descargar archivo
+            const fileName = `Inscripciones_Convencion_JA_${new Date().toISOString().split('T')[0]}.xlsx`;
+            XLSX.writeFile(wb, fileName);
+        }
+    </script>
+</body>
+</html>
